@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="madera" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b8935a"/>
+      <stop offset="0.5" stop-color="#f1d9a8"/>
+      <stop offset="1" stop-color="#c9a46a"/>
+    </linearGradient>
+    <radialGradient id="cabeza" cx="0.4" cy="0.35" r="0.7">
+      <stop offset="0" stop-color="#e0573c"/>
+      <stop offset="1" stop-color="#a3201a"/>
+    </radialGradient>
+    <radialGradient id="llama" cx="0.5" cy="0.75" r="0.6">
+      <stop offset="0" stop-color="#fffbe6"/>
+      <stop offset="0.35" stop-color="#ffe066"/>
+      <stop offset="0.75" stop-color="#ff9a1f"/>
+      <stop offset="1" stop-color="#ff5000"/>
+    </radialGradient>
+  </defs>
+  <!-- Todo inclinado 45º: la llama arriba a la izquierda (la punta del cursor) -->
+  <g transform="rotate(-45 16 16)">
+    <!-- palito -->
+    <rect x="14.2" y="12" width="3.6" height="22" rx="1" fill="url(#madera)" stroke="#7a5a2a" stroke-width="0.5"/>
+    <!-- cabeza -->
+    <ellipse cx="16" cy="11" rx="2.8" ry="3.3" fill="url(#cabeza)"/>
+    <!-- llama -->
+    <path d="M16 -1 C 19.5 3, 20 6, 18.5 8 C 17.6 9.2, 14.4 9.2, 13.5 8 C 12 6, 12.5 3, 16 -1 Z" fill="url(#llama)"/>
+  </g>
+</svg>

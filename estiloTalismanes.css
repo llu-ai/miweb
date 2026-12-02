@@ -199,3 +199,13 @@ html {
 ul a {
     font-size: 18px;
 }
+
+/* ===== Cursor en forma de cerilla encendida =====
+   La punta de la llama (4px, 4px) es el punto que hace clic.
+   Si el navegador no puede cargar el dibujo, usa la flecha normal. */
+html,
+body,
+a,
+.boton {
+    cursor: url("img/cursor-cerilla.svg") 4 4, auto;
+}
