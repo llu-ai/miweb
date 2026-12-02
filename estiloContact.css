@@ -82,3 +82,12 @@ ul {
   60%  { transform: scale(1.4) rotate(45deg); }
   100% { transform: scale(1) rotate(20deg); }
 }
+
+/* ===== Cursor en forma de cerilla encendida =====
+   La punta de la llama (4px, 4px) es el punto que hace clic.
+   Si el navegador no puede cargar el dibujo, usa la flecha normal. */
+html,
+body,
+a {
+    cursor: url("img/cursor-cerilla.svg") 4 4, auto;
+}
