@@ -31,6 +31,34 @@ body {
 /* Texto que aparece al pulsar "¿quién es Llumvre?" */
 .texto-quien {
     animation: aparece 0.5s ease-out;
+    max-width: 60ch;
+    line-height: 1.5;
+}
+
+/* Botones de idioma: ES EN CAT */
+.idiomas {
+    display: flex;
+    gap: 8px;
+    margin-left: -8px;
+}
+
+.idiomas button {
+    padding: 8px;
+    border: 0;
+    background: none;
+    color: blue;
+    font: inherit;
+    cursor: inherit;
+}
+
+.idiomas button:hover,
+.idiomas button[aria-pressed="true"] {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.idiomas button[aria-pressed="true"] {
+    font-weight: bold;
 }
 
 @keyframes aparece {
