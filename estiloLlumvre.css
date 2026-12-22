@@ -93,3 +93,10 @@ body,
 a {
     cursor: url("img/cursor-cerilla.svg") 4 4, auto;
 }
+
+/* ===== Logo ===== */
+.logo {
+    display: block;
+    width: min(420px, 85vw);
+    height: auto;
+}
