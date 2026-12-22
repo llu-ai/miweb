@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Llumvre · Tarjeta de gracias · A7 horizontal</title>
+<style>
+  /* Tarjeta A7 horizontal = 105 × 74 mm (la mitad de un A6). Página 1: anverso. Página 2: reverso. */
+  @page { size: 105mm 74mm; margin: 0; }
+
+  :root{ --tinta:#141414; --gris:#4a4a4a; --papel:#f5f3ef; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:#d9d5cf; }
+  /* misma fuente que la web Llumvre (estiloLlumvre.css: font-family: sans-serif) */
+  body{ font-family:sans-serif; color:var(--tinta);
+        -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+  .hoja{
+    width:105mm; height:74mm; margin:10mm auto;
+    background:var(--papel); position:relative; overflow:hidden;
+    box-shadow:0 2mm 6mm rgba(0,0,0,.15);
+    page-break-after:always; break-after:page;
+  }
+  .hoja:last-of-type{ page-break-after:auto; break-after:auto; }
+  .etiqueta-pagina{
+    text-align:center; font:500 9pt sans-serif; letter-spacing:.2em;
+    text-transform:uppercase; color:#6d6860; margin-top:6mm;
+  }
+  @media print{
+    html,body{ background:none; }
+    .hoja{ margin:0; box-shadow:none; background:none; }
+    .etiqueta-pagina, .solo-pantalla{ display:none !important; }
+  }
+
+  .trazo{ position:absolute; pointer-events:none; }
+  .trazo path{ fill:none; stroke:var(--tinta); stroke-linecap:round; }
+  .trazo .lleno{ fill:var(--tinta); stroke:none; }
+  .estrella{ display:inline-block; fill:var(--tinta); }
+
+  /* =================== ANVERSO =================== */
+  .anverso{ display:flex; flex-direction:column; align-items:center; justify-content:center; padding:5mm 8mm; text-align:center; }
+  .coleccion{ margin-top:3.2mm; font:400 7.4pt sans-serif; letter-spacing:.38em; text-transform:uppercase; }
+  .lema{ margin-top:1.4mm; font:300 7.2pt/1.3 sans-serif; letter-spacing:.03em; color:var(--gris); }
+  .logo-grande{ width:54mm; display:block; }
+
+  /* =================== REVERSO =================== */
+  .reverso{ display:flex; flex-direction:column; align-items:center; justify-content:center;
+            text-align:center; padding:6mm 8mm; }
+  .texto{ font:300 9.6pt/1.45 sans-serif; letter-spacing:.01em; }
+  .texto p + p{ margin-top:2.6mm; }
+  .texto em{ font-style:italic; }
+  .separador{ margin:3.2mm auto 0; display:flex; align-items:center; gap:2mm; }
+  .separador span{ display:block; width:9mm; height:.2mm; background:var(--tinta); opacity:.5; }
+  .separador .estrella{ width:2.4mm; height:2.4mm; }
+  .cuidado{
+    margin-top:3mm; font:italic 400 11.5pt/1.2 sans-serif; letter-spacing:.02em;
+    display:inline-flex; align-items:flex-start; gap:1.2mm;
+  }
+  .cuidado .estrella{ width:2.8mm; height:2.8mm; margin-top:-.5mm; }
+
+  .aviso-pantalla{ max-width:105mm; margin:0 auto 8mm; font:400 9pt/1.5 sans-serif; color:#5a554e; }
+</style>
+</head>
+<body>
+
+<!-- ======================= ANVERSO ======================= -->
+<p class="etiqueta-pagina">Anverso</p>
+<section class="hoja anverso">
+  <svg class="trazo" style="left:86mm;top:9mm;width:3.6mm;height:3.6mm" viewBox="-10 -10 20 20">
+    <path class="lleno" d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/>
+  </svg>
+  <svg class="trazo" style="left:11mm;top:30mm;width:2.4mm;height:2.4mm" viewBox="-10 -10 20 20">
+    <path class="lleno" d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/>
+  </svg>
+
+  <img class="logo-grande" src="logo-llumvre-transparente.png" alt="Llumvre">
+  <p class="coleccion">Colección Talismanes</p>
+  <p class="lema">Velas de autore — únicas, limitadas y veganas.</p>
+</section>
+
+<!-- ======================= REVERSO ======================= -->
+<p class="etiqueta-pagina">Reverso</p>
+<section class="hoja reverso">
+  <div class="texto">
+    <p>En su origen eran solo velas. Pero la intención y el deseo<br>transformaron sus efectos.</p>
+    <p>Cuando la enciendas, hazlo pensando<br>en aquel <em>antojo profundo</em>… y espera.</p>
+  </div>
+
+  <div class="separador">
+    <span></span>
+    <svg class="estrella" viewBox="-10 -10 20 20"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg>
+    <span></span>
+  </div>
+
+  <p class="cuidado">Ten cuidado con lo que pides.
+    <svg class="estrella" viewBox="-10 -10 20 20"><path d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/></svg>
+  </p>
+</section>
+
+<div class="aviso-pantalla solo-pantalla">
+  <p><b>Para imprimir:</b> Archivo → Imprimir → tamaño de papel A7 (105 × 74 mm), orientación horizontal, márgenes «Ninguno», escala 100 %, doble cara volteando por el <b>borde corto</b>. Haz una prueba en papel normal antes de usar la cartulina.</p>
+</div>
+
+</body>
+</html>
