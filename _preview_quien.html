@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>quien</title>
+      <link rel="stylesheet" href="estilo.css">
+      <link rel="stylesheet" href="estiloQuien.css">
+</head>
+<body class="con-rayo">
+    <figure class="quien">
+      <img class="grande" src="img/imagenes-webp (1)/imagene corons-webp/0054.webp">
+      <figcaption>
+       <h3><a href="#" id="abrir-texto" aria-expanded="false" aria-controls="texto-quien">¿quién es Llumvre?</a></h3>
+       <div id="texto-quien" class="texto-quien">
+         <div class="idiomas">
+           <button type="button" data-idioma="es" lang="es" aria-label="Español" aria-pressed="true">ES</button>
+           <button type="button" data-idioma="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+           <button type="button" data-idioma="ca" lang="ca" aria-label="Català" aria-pressed="false">CAT</button>
+         </div>
+         <div class="idioma" lang="es">
+           <p class="saludo">
+             Hola, soy Llumvre:<br>
+             <strong>Velas de autore. Únicas y limitadas.</strong><br>
+             <span class="oficio">Artista visual.</span>
+           </p>
+           <p class="verso">
+             Produzco poco y despacio,<br>
+             entre la Sierra de los Filabres y Barcelona,<br>
+             con ilusión y cariño.
+           </p>
+           <p class="bienvenida">¡Bienvenides a mi slow business!</p>
+           <p>
+             Durante una investigación artística con la cera descubrí que trabajarla calma mi sistema nervioso escacharrado. Tengo una enfermedad crónica que me produce dolor.
+           </p>
+           <p>
+             Las velas son veganas y procuro que el embalaje sea lo más cuidadoso posible con la naturaleza.
+           </p>
+           <p class="despedida">Amor para todes ❤️‍🔥</p>
+         </div>
+         <div class="idioma" lang="en" hidden>
+           <p class="saludo">
+             Hi, I'm Llumvre:<br>
+             <strong>Artist-made candles. Unique and limited.</strong><br>
+             <span class="oficio">A visual artist.</span>
+           </p>
+           <p class="verso">
+             I make little and I make it slowly,<br>
+             between the Sierra de los Filabres and Barcelona,<br>
+             with excitement and care.
+           </p>
+           <p class="bienvenida">Welcome to my slow business!</p>
+           <p>
+             During an artistic research project with wax, I discovered that working with it calms my battered nervous system. I have a chronic illness that causes me pain.
+           </p>
+           <p>
+             The candles are vegan and I try to make the packaging as kind to nature as possible.
+           </p>
+           <p class="despedida">Love to everyone ❤️‍🔥</p>
+         </div>
+         <div class="idioma" lang="ca" hidden>
+           <p class="saludo">
+             Hola, soc Llumvre:<br>
+             <strong>Espelmes d'autori. Úniques i limitades.</strong><br>
+             <span class="oficio">Artista visual.</span>
+           </p>
+           <p class="verso">
+             Produeixo poc i a poc a poc,<br>
+             entre la Serra dels Filabres i Barcelona,<br>
+             amb il·lusió i afecte.
+           </p>
+           <p class="bienvenida">Benvingudis al meu slow business!</p>
+           <p>
+             Durant una investigació artística amb la cera vaig descobrir que treballar-la calma el meu sistema nerviós atrotinat. Tinc una malaltia crònica que em produeix dolor.
+           </p>
+           <p>
+             Les espelmes són veganes i procuro que l'embalatge sigui tan respectuós com pugui amb la natura.
+           </p>
+           <p class="despedida">Amor per a totis ❤️‍🔥</p>
+         </div>
+       </div>
+      </figcaption>
+    </figure>
+    <script>
+      // Al pulsar el enlace, aparece (o desaparece) el texto de debajo
+      const enlace = document.getElementById('abrir-texto');
+      const texto = document.getElementById('texto-quien');
+      enlace.addEventListener('click', function (e) {
+        e.preventDefault();
+        texto.hidden = !texto.hidden;
+        enlace.setAttribute('aria-expanded', String(!texto.hidden));
+      });
+
+      // ES / EN / CAT: enseña solo el idioma que se pulsa
+      const botones = document.querySelectorAll('.idiomas button');
+      botones.forEach(function (boton) {
+        boton.addEventListener('click', function () {
+          document.querySelectorAll('.idioma').forEach(function (bloque) {
+            bloque.hidden = bloque.lang !== boton.dataset.idioma;
+          });
+          botones.forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b === boton));
+          });
+        });
+      });
+    </script>
+</body>
+</html>
